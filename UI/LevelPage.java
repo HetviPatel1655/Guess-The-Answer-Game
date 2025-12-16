@@ -1,4 +1,6 @@
 package GuessTheAnswerGame.UI;
+import GuessTheAnswerGame.Score.ScoreManager;
+
 
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -10,13 +12,13 @@ public class LevelPage {
 
     private final Stage stage;
     private final int levelNumber;
-    private int score;
+    private final ScoreManager scoreManager;
     private boolean levelCleared = false;
 
-    public LevelPage(Stage stage, int levelNumber, int currentScore) {
+    public LevelPage(Stage stage, int levelNumber, ScoreManager scoreManager) {
         this.stage = stage;
         this.levelNumber = levelNumber;
-        this.score = currentScore;
+        this.scoreManager = scoreManager;
     }
 
     public void show() {
@@ -62,7 +64,7 @@ public class LevelPage {
 
         if (selectedAnswer.equals(correctAnswer)) {
             feedback.setText("Correct!");
-            score += 25;
+            scoreManager.addPoints(25);
             levelCleared = true;
             nextButton.setDisable(false);
         } else {
@@ -72,12 +74,11 @@ public class LevelPage {
 
     private void loadNextLevel() {
         if (levelNumber < 3) {
-            new LevelPage(stage, levelNumber + 1, score).show();
+            new LevelPage(stage, levelNumber + 1, scoreManager).show();
         } else {
             VBox endLayout = new VBox(20);
             endLayout.setStyle("-fx-alignment: center; -fx-padding: 40;");
-            endLayout.getChildren().add(new Label("Game Over! Final Score: " + score));
-
+            endLayout.getChildren().add(new Label("Game Over! Final Score: " + scoreManager.getScore()));
             stage.setTitle("Game Completed");
             stage.setScene(new Scene(endLayout, 400, 200));
         }

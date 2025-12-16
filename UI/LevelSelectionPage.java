@@ -1,5 +1,6 @@
 package GuessTheAnswerGame.UI;
 
+import GuessTheAnswerGame.Score.ScoreManager;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
@@ -31,6 +32,6 @@ public class LevelSelectionPage {
     }
 
     private void startGame() {
-        new LevelPage(stage, 1, 0).show();
+        new LevelPage(stage, 1, new ScoreManager()).show();
     }
 }
