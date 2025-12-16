@@ -1,57 +1,85 @@
+package GuessTheAnswerGame.UI;
+
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class LevelPage {
 
-    private final Stage primaryStage;
+    private final Stage stage;
     private final int levelNumber;
-    private int userScore;
+    private int score;
+    private boolean levelCleared = false;
 
-    public LevelPage(Stage primaryStage, int levelNumber) {
-        this.primaryStage = primaryStage;
+    public LevelPage(Stage stage, int levelNumber, int currentScore) {
+        this.stage = stage;
         this.levelNumber = levelNumber;
+        this.score = currentScore;
     }
 
     public void show() {
-        VBox root = new VBox(20);
-        root.setStyle("-fx-alignment: center; -fx-padding: 50;");
+        VBox root = new VBox(15);
+        root.setStyle("-fx-alignment: center; -fx-padding: 40;");
 
-        // Display the question and answer options
-        String question = "My uncle is a ________";
-        String[] options = {"T______ (teacher)", "D______ (doctor)", "F______ (farmer)", "E______ (engineer)", "J______ (judge)"};
+        Label questionLabel = new Label("My uncle is a ________");
 
-        System.out.println("Displaying Level " + levelNumber + " - Question: " + question);
-        for (String option : options) {
-            System.out.println(option);
-        }
+        Button option1 = new Button("Teacher");
+        Button option2 = new Button("Doctor");
+        Button option3 = new Button("Farmer");
+        Button option4 = new Button("Engineer");
+        Button option5 = new Button("Judge");
 
-        // Display the user's score
-        System.out.println("User Score: " + userScore);
-
-        // Button to go to the next level (only enabled if the current level is cleared)
+        Label feedbackLabel = new Label();
         Button nextLevelButton = new Button("Next Level");
-        nextLevelButton.setOnAction(e -> showNextLevel());
+        nextLevelButton.setDisable(true);
 
-        root.getChildren().addAll(nextLevelButton);
+        option1.setOnAction(e -> checkAnswer("Teacher", feedbackLabel, nextLevelButton));
+        option2.setOnAction(e -> checkAnswer("Doctor", feedbackLabel, nextLevelButton));
+        option3.setOnAction(e -> checkAnswer("Farmer", feedbackLabel, nextLevelButton));
+        option4.setOnAction(e -> checkAnswer("Engineer", feedbackLabel, nextLevelButton));
+        option5.setOnAction(e -> checkAnswer("Judge", feedbackLabel, nextLevelButton));
 
-        Scene scene = new Scene(root, 400, 300);
-        primaryStage.setTitle("Level " + levelNumber);
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        nextLevelButton.setOnAction(e -> loadNextLevel());
+
+        root.getChildren().addAll(
+                questionLabel,
+                option1, option2, option3, option4, option5,
+                feedbackLabel,
+                nextLevelButton
+        );
+
+        stage.setTitle("Level " + levelNumber);
+        stage.setScene(new Scene(root, 450, 400));
+        stage.show();
     }
 
-    private void showNextLevel() {
-        userScore += 25; // Increase the score after clearing a level
+    private void checkAnswer(String selectedAnswer, Label feedback, Button nextButton) {
+        if (levelCleared) return;
 
-        // Assuming the game has a limited number of levels (adjust as needed)
-        if (levelNumber < 3) {
-            LevelPage nextLevelPage = new LevelPage(primaryStage, levelNumber + 1);
-            nextLevelPage.show();
+        String correctAnswer = "Engineer";
+
+        if (selectedAnswer.equals(correctAnswer)) {
+            feedback.setText("Correct!");
+            score += 25;
+            levelCleared = true;
+            nextButton.setDisable(false);
         } else {
-            System.out.println("Congratulations! You completed all levels. Final Score: " + userScore);
-            primaryStage.close();
+            feedback.setText("Wrong answer. Try again.");
+        }
+    }
+
+    private void loadNextLevel() {
+        if (levelNumber < 3) {
+            new LevelPage(stage, levelNumber + 1, score).show();
+        } else {
+            VBox endLayout = new VBox(20);
+            endLayout.setStyle("-fx-alignment: center; -fx-padding: 40;");
+            endLayout.getChildren().add(new Label("Game Over! Final Score: " + score));
+
+            stage.setTitle("Game Completed");
+            stage.setScene(new Scene(endLayout, 400, 200));
         }
     }
 }

@@ -15,9 +15,7 @@ public class LevelSelectionPage {
 
     public void show() {
         VBox root = createLayout();
-        Scene scene = new Scene(root, 400, 300);
-
-        stage.setScene(scene);
+        stage.setScene(new Scene(root, 400, 300));
         stage.show();
     }
 
@@ -33,8 +31,6 @@ public class LevelSelectionPage {
     }
 
     private void startGame() {
-        int startingLevel = 1;
-        LevelPage levelPage = new LevelPage(stage, startingLevel);
-        levelPage.show();
+        new LevelPage(stage, 1, 0).show();
     }
 }
