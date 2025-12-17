@@ -1,4 +1,4 @@
-package Game;
+package GuessTheAnswerGame.Game;
 import java.util.Scanner;
 
 public class GuessTheAnswerGame{

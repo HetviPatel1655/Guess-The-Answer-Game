@@ -1,4 +1,17 @@
-*.class
+# Compiled output
 out/
-.idea/
+*.class
+
+# JavaFX SDK & downloads
+openjfx-*/
+*.zip
+
+# Runtime data
+score.txt
+
+# VS Code
 .vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
